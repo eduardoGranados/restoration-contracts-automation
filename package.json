@@ -1,0 +1,42 @@
+{
+  "name": "restoration-contracts-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema que genera los PDF de reclamos de restauración a partir del texto y las fotos de cada caso",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "calibrar": "tsx src/herramientas/calibrar.ts",
+    "generar-esperado": "tsx src/herramientas/generar-esperado.ts",
+    "evaluar": "tsx src/herramientas/evaluar.ts",
+    "procesar": "tsx src/herramientas/procesar-caso.ts",
+    "bot": "tsx src/bot/main.ts",
+    "start": "npm run build && node dist/bot/main.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "grammy": "^1.48.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

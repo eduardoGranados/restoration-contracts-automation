@@ -1,0 +1,63 @@
+{
+  "pruebaDe": "Tipo de caso: \"mold\" en minúsculas en mitad del texto",
+  "zonasIndicadas": [
+    "Bathroom"
+  ],
+  "caso": {
+    "tipoCaso": "MOLD",
+    "titulares": [
+      "DIANA ROJAS"
+    ],
+    "direccion": "64 CORAL REEF DR, TAMPA, FL 33615",
+    "ciudad": "TAMPA",
+    "telefonos": [
+      "(813) 555-0170"
+    ],
+    "correos": [],
+    "aseguradora": null,
+    "poliza": null,
+    "claimNumber": null,
+    "fechaTrabajo": {
+      "fecha": "2026-11-23",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": null,
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bathroom",
+        "exterior": false,
+        "dimensiones": "8x6x8",
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [
+      {
+        "id": "afd",
+        "valor": "1",
+        "zona": null
+      },
+      {
+        "id": "dehumidifier",
+        "valor": "1",
+        "zona": null
+      },
+      {
+        "id": "drywall",
+        "valor": "4x4",
+        "zona": null
+      }
+    ],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

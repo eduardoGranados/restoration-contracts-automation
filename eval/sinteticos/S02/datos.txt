@@ -1,0 +1,16 @@
+Cliente: LAURA VEGA
+Dirección: 88 OAK HOLLOW CT, TAMPA, FL 33610
+Teléfono: (813) 555-0128
+Email: laura.vega@example.com
+Compañía de seguro: GULF EXAMPLE MUTUAL
+Policy Number: GEM-55120
+Claim Number: 3309182
+Date of loss: 10/28/2026
+Type of Loss: WINDSTORM
+
+21 de noviembre
+
+Kitchen
+14x12x8
+1 kit
+2 holes

@@ -1,0 +1,61 @@
+{
+  "pruebaDe": "Titulares y C7: 2 titulares con \"y\", 3 teléfonos y 2 correos",
+  "zonasIndicadas": [
+    "Bedroom",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "ROBERTO DIAZ",
+      "MARTA SUAREZ"
+    ],
+    "direccion": "830 LIME TREE LN, HOMESTEAD, FL 33030",
+    "ciudad": "HOMESTEAD",
+    "telefonos": [
+      "(305) 555-0187",
+      "305-555-0193",
+      "+1 786 555 0110"
+    ],
+    "correos": [
+      "roberto.diaz@example.com",
+      "marta.suarez@example.com"
+    ],
+    "aseguradora": "KEYS EXAMPLE INSURANCE",
+    "poliza": "KXI-209384",
+    "claimNumber": "7712093",
+    "fechaTrabajo": {
+      "fecha": "2026-11-20",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": "2026-11-02",
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bedroom",
+        "exterior": false,
+        "dimensiones": "10x10x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

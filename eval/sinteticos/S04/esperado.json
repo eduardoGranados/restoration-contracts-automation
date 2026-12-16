@@ -1,0 +1,53 @@
+{
+  "pruebaDe": "H2: ninguna pista del tipo de claim",
+  "zonasIndicadas": [
+    "Dining room",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "ELENA RUIZ"
+    ],
+    "direccion": "402 MAPLE ST, OCALA, FL 34471",
+    "ciudad": "OCALA",
+    "telefonos": [
+      "(352) 555-0164"
+    ],
+    "correos": [
+      "elena.ruiz@example.com"
+    ],
+    "aseguradora": "CENTRAL EXAMPLE INSURANCE",
+    "poliza": "CEI-918273",
+    "claimNumber": "6612045",
+    "fechaTrabajo": {
+      "fecha": "2026-11-20",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": "2026-10-30",
+    "tipoClaim": null,
+    "zonas": [
+      {
+        "nombre": "Dining room",
+        "exterior": false,
+        "dimensiones": "10x10x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

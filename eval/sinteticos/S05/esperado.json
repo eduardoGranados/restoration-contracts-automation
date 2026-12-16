@@ -1,0 +1,62 @@
+{
+  "pruebaDe": "H2: \"daños tras el huracán Milton\" en mitad del texto",
+  "zonasIndicadas": [
+    "Living room",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "ANDRES MOLINA"
+    ],
+    "direccion": "77 SEAGRASS LN, SARASOTA, FL 34236",
+    "ciudad": "SARASOTA",
+    "telefonos": [
+      "(941) 555-0119"
+    ],
+    "correos": [
+      "andres.molina@example.com"
+    ],
+    "aseguradora": "BAYSIDE EXAMPLE INSURANCE",
+    "poliza": "BEI-300441",
+    "claimNumber": "9081726",
+    "fechaTrabajo": {
+      "fecha": "2026-11-19",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": null,
+    "tipoClaim": {
+      "valor": "Hurricane Milton",
+      "explicito": false,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Living room",
+        "exterior": false,
+        "dimensiones": "18x14x8",
+        "kits": 1,
+        "holes": 3
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [
+      {
+        "cantidad": 1,
+        "medidas": "30x40"
+      }
+    ],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

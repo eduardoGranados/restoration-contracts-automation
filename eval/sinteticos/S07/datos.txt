@@ -1,0 +1,23 @@
+Fecha: 11/20/2026
+Cliente: MIGUEL TORRES
+Dirección: 310 CYPRESS AVE, LAKELAND, FL 33801
+Teléfono: (863) 555-0133
+Email: miguel.torres@example.com
+Compañía de seguro: HEARTLAND EXAMPLE INSURANCE
+Policy Number: HEI-118844
+Claim Number: 2290345
+Type of Loss: WATER LEAK
+
+Bedroom
+12x11x8
+1 kit
+2 holes
+
+Kitchen
+13x10x8
+1 kit
+2 holes
+
+Front
+
+inventa las 2 que faltan

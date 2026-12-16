@@ -1,0 +1,53 @@
+{
+  "pruebaDe": "F1: sin fecha de trabajo; trae Date Opened y Date Signed",
+  "zonasIndicadas": [
+    "Bedroom",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "CARLOS MENDEZ"
+    ],
+    "direccion": "245 PALM BAY DR, ORLANDO, FL 32801",
+    "ciudad": "ORLANDO",
+    "telefonos": [
+      "(407) 555-0142"
+    ],
+    "correos": [
+      "carlos.mendez@example.com"
+    ],
+    "aseguradora": "SUNCOAST EXAMPLE INSURANCE",
+    "poliza": "SEI-204871",
+    "claimNumber": "7781203",
+    "fechaTrabajo": null,
+    "fechaPerdida": "2026-10-05",
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": false,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bedroom",
+        "exterior": false,
+        "dimensiones": "12x10x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

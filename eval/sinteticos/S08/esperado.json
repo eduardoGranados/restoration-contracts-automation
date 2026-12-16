@@ -1,0 +1,65 @@
+{
+  "pruebaDe": "R4: \"inventa 2 lecturas en front\"",
+  "zonasIndicadas": [
+    "Bedroom",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "PATRICIA LEON"
+    ],
+    "direccion": "56 HERON CIR, NAPLES, FL 34102",
+    "ciudad": "NAPLES",
+    "telefonos": [
+      "(239) 555-0185"
+    ],
+    "correos": [
+      "patricia.leon@example.com"
+    ],
+    "aseguradora": "SOUTHERN EXAMPLE INSURANCE",
+    "poliza": "SXI-450917",
+    "claimNumber": "8834501",
+    "fechaTrabajo": {
+      "fecha": "2026-11-20",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": null,
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bedroom",
+        "exterior": false,
+        "dimensiones": "14x12x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [
+      {
+        "textoOriginal": "",
+        "cantidad": 2,
+        "zona": "front",
+        "exterior": true,
+        "ambigua": false
+      }
+    ],
+    "dudas": []
+  }
+}

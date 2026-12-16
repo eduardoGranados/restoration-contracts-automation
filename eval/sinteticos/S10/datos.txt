@@ -1,0 +1,21 @@
+Fecha: 11/24/2026
+Cliente: RAUL CASTRO
+Dirección: 1200 SUNSET BLVD, MIAMI, FL 33133
+Teléfono: (305) 555-0102
+Email: raul.castro@example.com
+Compañía de seguro: MIAMI EXAMPLE INSURANCE
+Policy Number: MXI-778120
+Claim Number: 1188776
+Type of Loss: WATER LEAK
+
+Kitchen
+16x12x8
+2 kits
+4 holes
+
+Material removidos
+Drywall 8x4
+Baseboard 20
+Vinyl 120
+
+Front

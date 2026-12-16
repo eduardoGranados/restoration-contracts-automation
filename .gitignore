@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Datos reales de contratos: nunca al repositorio
+data/private/
+
+protoprompt.txt
+
+# Configuración local del IDE
+.idea/
+
+# local settings de Claude
+.claude/settings.local.json
+.github/modernize/

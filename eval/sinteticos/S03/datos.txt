@@ -1,0 +1,21 @@
+Fecha: 11/22/2026
+Cliente: JORGE SALAS
+Dirección: 1550 RIVER BEND RD, JACKSONVILLE, FL 32207
+Teléfono: (904) 555-0177
+Email: jorge.salas@example.com
+Compañía de seguro: ATLANTIC EXAMPLE INSURANCE CO
+Policy Number: AEI-7710023
+Claim Number: Pendiente
+Date of loss: 11/01/2026
+Type of Loss: ROOF LEAK – WATER DAMAGE
+
+Claim #: TBD
+
+Living room
+15x13x9
+2 kits
+4 holes
+
+Front
+
+Ya llegó el número del claim: 4455667788

@@ -1,0 +1,20 @@
+Fecha: 11/21/2026
+Cliente: SOFIA HERRERA
+Dirección: 9 PELICAN WAY, FORT MYERS, FL 33901
+Teléfono: (239) 555-0151
+Email: sofia.herrera@example.com
+Compañía de seguro: COASTAL EXAMPLE INSURANCE
+Policy Number: CXI-662190
+Claim Number: 5120987
+Date of loss: 11/03/2026
+
+Una tormenta con vientos fuertes arrancó varias tejas del techo.
+
+Bedroom
+12x12x8
+1 kit
+2 holes
+
+Tarp 20x30
+
+Front

@@ -1,0 +1,68 @@
+{
+  "pruebaDe": "H7 / catálogo: MOLD con abreviaturas nuevas y un ítem fuera del catálogo",
+  "zonasIndicadas": [],
+  "caso": {
+    "tipoCaso": "MOLD",
+    "titulares": [
+      "Pedro Alvarez"
+    ],
+    "direccion": null,
+    "ciudad": null,
+    "telefonos": [],
+    "correos": [],
+    "aseguradora": null,
+    "poliza": null,
+    "claimNumber": null,
+    "fechaTrabajo": null,
+    "fechaPerdida": null,
+    "tipoClaim": null,
+    "zonas": [
+      {
+        "nombre": "",
+        "exterior": false,
+        "dimensiones": "12x10x8",
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": 4,
+    "items": [
+      {
+        "id": "dehumidifier",
+        "valor": "1",
+        "zona": null
+      },
+      {
+        "id": "afd",
+        "valor": "2",
+        "zona": null
+      },
+      {
+        "id": "containment",
+        "valor": "4x6",
+        "zona": null
+      },
+      {
+        "id": "coveralls",
+        "valor": "10x8",
+        "zona": null
+      },
+      {
+        "id": "mil_bags_6",
+        "valor": "3",
+        "zona": null
+      },
+      {
+        "id": "hepa_vacuum",
+        "valor": "x",
+        "zona": null
+      }
+    ],
+    "itemsNoReconocidos": [
+      "Lámpara UV 1"
+    ],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

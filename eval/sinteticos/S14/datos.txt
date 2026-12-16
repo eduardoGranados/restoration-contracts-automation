@@ -1,0 +1,18 @@
+Fecha: 11/20/2026
+Cliente: VALERIA ORTIZ
+Dirección: 2700 GULF SHORE BLVD, PANAMA CITY, FL 32401
+Teléfono: (850) 555-0126
+Email: valeria.ortiz@example.com
+Compañía de seguro: PANHANDLE EXAMPLE INSURANCE
+Policy Number: PXI-845120
+Claim Number: 6650981
+Type of Loss: HURRICANE
+
+Bedroom
+12x12x8
+1 kit
+2 holes
+
+2 tarps de 40x60
+
+Front

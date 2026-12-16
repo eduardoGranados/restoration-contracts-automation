@@ -1,0 +1,50 @@
+{
+  "pruebaDe": "F1: fecha \"21 de noviembre\" sin año",
+  "zonasIndicadas": [
+    "Kitchen",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "LAURA VEGA"
+    ],
+    "direccion": "88 OAK HOLLOW CT, TAMPA, FL 33610",
+    "ciudad": "TAMPA",
+    "telefonos": [
+      "(813) 555-0128"
+    ],
+    "correos": [
+      "laura.vega@example.com"
+    ],
+    "aseguradora": "GULF EXAMPLE MUTUAL",
+    "poliza": "GEM-55120",
+    "claimNumber": "3309182",
+    "fechaTrabajo": {
+      "fecha": "2000-11-21",
+      "anioIndicado": false,
+      "evidencia": ""
+    },
+    "fechaPerdida": "2026-10-28",
+    "tipoClaim": {
+      "valor": "Windstorm",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Kitchen",
+        "exterior": false,
+        "dimensiones": "14x12x8",
+        "kits": 1,
+        "holes": 2
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

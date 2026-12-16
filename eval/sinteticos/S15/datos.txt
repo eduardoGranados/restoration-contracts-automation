@@ -1,0 +1,23 @@
+Fecha: 11/20/2026
+Cliente: ISABEL FUENTES
+Dirección: 415 MAGNOLIA ST, DAYTONA BEACH, FL 32114
+Teléfono: (386) 555-0147
+Email: isabel.fuentes@example.com
+Compañía de seguro: VOLUSIA EXAMPLE INSURANCE
+Policy Number: VXI-552013
+Claim Number: 4410298
+Type of Loss: WATER LEAK
+
+Bedroom
+12x10x8
+1 kit
+2 holes
+
+Kitchen
+14x11x8
+1 kit
+2 holes
+
+Front
+
+inventa las 2 que faltan en cocina

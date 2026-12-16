@@ -1,0 +1,62 @@
+{
+  "pruebaDe": "Tarp: \"2 tarps de 40x60\"",
+  "zonasIndicadas": [
+    "Bedroom",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "VALERIA ORTIZ"
+    ],
+    "direccion": "2700 GULF SHORE BLVD, PANAMA CITY, FL 32401",
+    "ciudad": "PANAMA CITY",
+    "telefonos": [
+      "(850) 555-0126"
+    ],
+    "correos": [
+      "valeria.ortiz@example.com"
+    ],
+    "aseguradora": "PANHANDLE EXAMPLE INSURANCE",
+    "poliza": "PXI-845120",
+    "claimNumber": "6650981",
+    "fechaTrabajo": {
+      "fecha": "2026-11-20",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": null,
+    "tipoClaim": {
+      "valor": "Hurricane",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bedroom",
+        "exterior": false,
+        "dimensiones": "12x12x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [
+      {
+        "cantidad": 2,
+        "medidas": "40x60"
+      }
+    ],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

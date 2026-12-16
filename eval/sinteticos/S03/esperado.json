@@ -1,0 +1,57 @@
+{
+  "pruebaDe": "R9: Claim Pendiente, luego TBD, luego el número real",
+  "zonasIndicadas": [
+    "Living room",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "JORGE SALAS"
+    ],
+    "direccion": "1550 RIVER BEND RD, JACKSONVILLE, FL 32207",
+    "ciudad": "JACKSONVILLE",
+    "telefonos": [
+      "(904) 555-0177"
+    ],
+    "correos": [
+      "jorge.salas@example.com"
+    ],
+    "aseguradora": "ATLANTIC EXAMPLE INSURANCE CO",
+    "poliza": "AEI-7710023",
+    "claimNumber": "4455667788",
+    "fechaTrabajo": {
+      "fecha": "2026-11-22",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": "2026-11-01",
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Living room",
+        "exterior": false,
+        "dimensiones": "15x13x9",
+        "kits": 2,
+        "holes": 4
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "pruebaDe": "H2: \"tormenta con vientos fuertes\"",
+  "zonasIndicadas": [
+    "Bedroom",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "SOFIA HERRERA"
+    ],
+    "direccion": "9 PELICAN WAY, FORT MYERS, FL 33901",
+    "ciudad": "FORT MYERS",
+    "telefonos": [
+      "(239) 555-0151"
+    ],
+    "correos": [
+      "sofia.herrera@example.com"
+    ],
+    "aseguradora": "COASTAL EXAMPLE INSURANCE",
+    "poliza": "CXI-662190",
+    "claimNumber": "5120987",
+    "fechaTrabajo": {
+      "fecha": "2026-11-21",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": "2026-11-03",
+    "tipoClaim": {
+      "valor": "Windstorm",
+      "explicito": false,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bedroom",
+        "exterior": false,
+        "dimensiones": "12x12x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [
+      {
+        "cantidad": 1,
+        "medidas": "20x30"
+      }
+    ],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

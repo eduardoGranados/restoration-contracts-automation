@@ -1,0 +1,73 @@
+{
+  "pruebaDe": "Catálogo: REMEDIACIÓN con materiales removidos y 2 kits",
+  "zonasIndicadas": [
+    "Kitchen",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "RAUL CASTRO"
+    ],
+    "direccion": "1200 SUNSET BLVD, MIAMI, FL 33133",
+    "ciudad": "MIAMI",
+    "telefonos": [
+      "(305) 555-0102"
+    ],
+    "correos": [
+      "raul.castro@example.com"
+    ],
+    "aseguradora": "MIAMI EXAMPLE INSURANCE",
+    "poliza": "MXI-778120",
+    "claimNumber": "1188776",
+    "fechaTrabajo": {
+      "fecha": "2026-11-24",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": null,
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Kitchen",
+        "exterior": false,
+        "dimensiones": "16x12x8",
+        "kits": 2,
+        "holes": 4
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [
+      {
+        "id": "drywall",
+        "valor": "8x4",
+        "zona": null
+      },
+      {
+        "id": "baseboard",
+        "valor": "20",
+        "zona": null
+      },
+      {
+        "id": "vinyl",
+        "valor": "120",
+        "zona": null
+      }
+    ],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [],
+    "dudas": []
+  }
+}

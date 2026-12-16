@@ -1,0 +1,18 @@
+Fecha: 11/20/2026
+Cliente: PATRICIA LEON
+Dirección: 56 HERON CIR, NAPLES, FL 34102
+Teléfono: (239) 555-0185
+Email: patricia.leon@example.com
+Compañía de seguro: SOUTHERN EXAMPLE INSURANCE
+Policy Number: SXI-450917
+Claim Number: 8834501
+Type of Loss: Water leak
+
+Bedroom
+14x12x8
+1 kit
+2 holes
+
+Front
+
+inventa 2 lecturas en front

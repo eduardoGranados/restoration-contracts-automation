@@ -1,0 +1,73 @@
+{
+  "pruebaDe": "R4 (regla estricta): zona escrita en español (\"en cocina\" → Kitchen)",
+  "zonasIndicadas": [
+    "Bedroom",
+    "Kitchen",
+    "front"
+  ],
+  "caso": {
+    "tipoCaso": "REMEDIACION",
+    "titulares": [
+      "ISABEL FUENTES"
+    ],
+    "direccion": "415 MAGNOLIA ST, DAYTONA BEACH, FL 32114",
+    "ciudad": "DAYTONA BEACH",
+    "telefonos": [
+      "(386) 555-0147"
+    ],
+    "correos": [
+      "isabel.fuentes@example.com"
+    ],
+    "aseguradora": "VOLUSIA EXAMPLE INSURANCE",
+    "poliza": "VXI-552013",
+    "claimNumber": "4410298",
+    "fechaTrabajo": {
+      "fecha": "2026-11-20",
+      "anioIndicado": true,
+      "evidencia": ""
+    },
+    "fechaPerdida": null,
+    "tipoClaim": {
+      "valor": "Water leak",
+      "explicito": true,
+      "justificacion": ""
+    },
+    "zonas": [
+      {
+        "nombre": "Bedroom",
+        "exterior": false,
+        "dimensiones": "12x10x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "Kitchen",
+        "exterior": false,
+        "dimensiones": "14x11x8",
+        "kits": 1,
+        "holes": 2
+      },
+      {
+        "nombre": "front",
+        "exterior": true,
+        "dimensiones": null,
+        "kits": null,
+        "holes": null
+      }
+    ],
+    "tarps": [],
+    "diasIndicados": null,
+    "items": [],
+    "itemsNoReconocidos": [],
+    "lecturasInventadas": [
+      {
+        "textoOriginal": "",
+        "cantidad": 2,
+        "zona": "Kitchen",
+        "exterior": false,
+        "ambigua": false
+      }
+    ],
+    "dudas": []
+  }
+}
