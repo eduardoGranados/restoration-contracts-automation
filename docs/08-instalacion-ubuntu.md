@@ -13,7 +13,8 @@ Cómo dejar el bot de Telegram funcionando en una máquina Ubuntu (un VPS o un e
 | Máquina | Ubuntu 24.04 LTS, 1 CPU, **2 GB de RAM** (1 GB basta con poco uso), 10 GB de disco |
 | Acceso | SSH con un usuario con `sudo` (en esta guía, `admin`) |
 | Red | Solo salida a internet (Telegram y la API de Anthropic). **No hace falta abrir ningún puerto de entrada**: el bot usa *long polling* |
-| Desde el Mac | La carpeta del proyecto, las plantillas en blanco y el `.env` |
+| Código | Se descarga del repositorio público de GitHub con `git clone` |
+| Desde el Mac | Las plantillas en blanco y el `.env` (no están en el repositorio) |
 
 > ⚠️ **Solo puede funcionar un bot a la vez con el mismo token.** Antes de arrancarlo en Ubuntu, para el del Mac (Ctrl+C). Si no, uno de los dos falla con «Ya hay otro proceso del bot funcionando».
 
@@ -26,7 +27,7 @@ Convenciones de esta guía:
 ### 1.1 Actualizar el sistema y protegerlo
 ```bash
 $ sudo apt update && sudo apt upgrade -y
-$ sudo apt install -y unattended-upgrades rsync
+$ sudo apt install -y unattended-upgrades git
 $ sudo dpkg-reconfigure -plow unattended-upgrades   # responde «Sí»: parches de seguridad automáticos
 ```
 
@@ -67,34 +68,33 @@ $ sudo adduser --system --group --home /var/lib/restauracion restauracion
 $ sudo mkdir -p /opt/restauracion
 $ sudo chown restauracion:restauracion /opt/restauracion
 ```
-- `/opt/restauracion`: el programa, las plantillas y el `.env`.
+- `/opt/restauracion`: el código (copia del repositorio), las plantillas y el `.env`.
 - `/var/lib/restauracion`: la caché de `npm` del usuario del servicio.
 - El bot no guarda datos de casos en disco (ADR-0004).
 
-## 2. Copiar el proyecto desde el Mac
+## 2. Descargar el código y copiar las plantillas
 
-El repositorio no tiene un remoto (GitHub, etc.), así que se copia con `rsync` por SSH. **No se copian** los casos reales, los informes de evaluación ni lo que se regenera en el servidor.
+### 2.1 El código, desde GitHub
+El código está en el repositorio público <https://github.com/eduardoGranados/restoration-contracts-automation>. Se descarga con el usuario del servicio, directamente en su carpeta:
+```bash
+$ sudo -u restauracion git clone https://github.com/eduardoGranados/restoration-contracts-automation.git /opt/restauracion
+```
+No hace falta cuenta de GitHub ni clave: el repositorio es público y solo se lee.
+
+### 2.2 Las plantillas en blanco, desde el Mac
+Las plantillas no están en el repositorio (son datos del cliente). Cópialas por SSH. **Nunca** copies `data/private/cases/` ni otras carpetas de `data/private/`.
 
 En el **Mac**, desde la carpeta del proyecto:
 ```bash
-mac$ rsync -av \
-  --exclude node_modules --exclude dist --exclude .git \
-  --exclude data/private/cases --exclude data/private/eval --exclude data/private/calibracion \
-  --exclude '*.log' --exclude .env \
-  ./ admin@servidor:~/restauracion/
+mac$ scp data/private/plantillas/*.pdf admin@servidor:~/
 ```
-
-Comprueba que llegaron las plantillas (las necesita el bot):
+En el **servidor**:
 ```bash
-$ ls ~/restauracion/data/private/plantillas/
+$ sudo -u restauracion mkdir -p /opt/restauracion/data/private/plantillas
+$ sudo mv ~/*\(plantilla\).pdf /opt/restauracion/data/private/plantillas/
+$ sudo chown -R restauracion:restauracion /opt/restauracion/data
+$ ls /opt/restauracion/data/private/plantillas/
 # HOJADETRABAJO(plantilla).pdf  TEMPERATURAS(plantilla).pdf
-```
-
-Y muévelo a su sitio:
-```bash
-$ sudo rsync -a --delete --exclude .env ~/restauracion/ /opt/restauracion/
-$ sudo chown -R restauracion:restauracion /opt/restauracion
-$ rm -rf ~/restauracion
 ```
 
 ## 3. Configuración (`.env`)
@@ -210,22 +210,23 @@ $ systemctl status restauracion-bot      # debe decir «active (running)»
 
 ## 8. Actualizar a una versión nueva
 
-1. En el **Mac**, copia el proyecto con el mismo `rsync` de la sección 2.
+1. En el **Mac**: los cambios tienen que estar comprobados (`npm run check` en verde), con commit y subidos a GitHub (`git push`).
 2. En el **servidor**:
 ```bash
-$ sudo systemctl stop restauracion-bot
-$ sudo rsync -a --delete --exclude .env --exclude node_modules --exclude dist ~/restauracion/ /opt/restauracion/
-$ sudo chown -R restauracion:restauracion /opt/restauracion
-$ rm -rf ~/restauracion
 $ cd /opt/restauracion
+$ sudo -u restauracion git rev-parse --short HEAD   # apunta la versión actual, por si hay que volver a ella
+$ sudo systemctl stop restauracion-bot
+$ sudo -u restauracion git pull
 $ sudo -u restauracion npm ci
 $ sudo -u restauracion npm run check
 $ sudo -u restauracion npm run build
 $ sudo systemctl start restauracion-bot
 $ journalctl -u restauracion-bot -n 5    # debe aparecer «arranque»
 ```
-- `--exclude .env` conserva la configuración del servidor.
-- Si `npm run check` falla, **no** arranques la versión nueva. La anterior ya está sustituida, así que copia otra vez la versión buena desde el Mac.
+- `git pull` no toca el `.env` ni las plantillas: no están en el repositorio.
+- Si `npm run check` falla, **no** arranques la versión nueva. Vuelve a la anterior con `sudo -u restauracion git checkout <versión apuntada>`, y repite `npm ci` y `npm run build` antes de arrancar. Para volver después a las actualizaciones normales: `sudo -u restauracion git checkout main`.
+- Si `git pull` se queja de cambios locales, es que se editó código en el servidor. Descártalos con `sudo -u restauracion git checkout -- .` (no afecta al `.env` ni a las plantillas) y repite.
+- Si cambian las plantillas en blanco, repite la sección 2.2.
 
 ## 9. Desinstalar
 ```bash

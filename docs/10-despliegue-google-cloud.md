@@ -13,7 +13,8 @@ Cómo llevar el bot a una máquina virtual **gratuita** de Google Cloud para que
 | Máquina | **e2-micro** (2 vCPU compartidas, 1 GB de RAM), Ubuntu 24.04 LTS, disco estándar de 30 GB |
 | Coste esperado | **0 USD**, dentro del nivel gratuito. El único gasto posible es el tráfico de salida por encima de 1 GB/mes: unos céntimos (sección 9) |
 | Red | Solo salida a internet (Telegram y Anthropic). **No hace falta abrir ningún puerto**: el bot usa *long polling* |
-| Desde el Mac | El proyecto (para compilarlo), las plantillas en blanco y el `.env` |
+| Código | Se descarga del repositorio público de GitHub con `git clone` |
+| Desde el Mac | Las plantillas en blanco y el `.env` (no están en el repositorio) |
 | Datos | Los contratos, fotos y textos de los casos pasan por la **memoria** del servidor de Google; no se guardan en disco (ADR-0004). Es un cambio respecto al Mac: conviene que el cliente lo sepa |
 
 > ⚠️ **Solo puede funcionar un bot a la vez con el mismo token.** Antes de arrancarlo en Google Cloud, para el del Mac (Ctrl+C). Si no, uno de los dos falla con «Ya hay otro proceso del bot funcionando».
@@ -111,28 +112,34 @@ $ rm nodesource_setup.sh
 
 ## 5. Llevar el bot al servidor
 
-El bot se **compila en el Mac** y al servidor solo va lo necesario para ejecutarlo. Compilar en una e2-micro es lento y obligaría a instalar las herramientas de desarrollo. **No se copian** los casos reales, las evaluaciones ni el código fuente.
+El código se descarga del **repositorio público** y se compila en el servidor. Lo que no está en el repositorio (las plantillas en blanco y el `.env`) se copia aparte desde el Mac. **No se copian** los casos reales ni las evaluaciones.
 
-### 5.1 En el Mac: comprobar, compilar y empaquetar
-Desde la carpeta del proyecto:
-```bash
-mac$ npm run check && npm run build
-mac$ tar czf bot.tgz dist package.json package-lock.json data/private/plantillas
-mac$ gcloud compute scp bot.tgz bot-restauracion:~
-mac$ rm bot.tgz
-```
-- `npm run check` debe terminar en verde. Si falla, no sigas.
-- El paquete lleva el programa compilado (`dist/`), la lista de dependencias y las **plantillas en blanco**. Nada de casos.
+Repositorio: <https://github.com/eduardoGranados/restoration-contracts-automation>
 
-### 5.2 En el servidor: desempaquetar e instalar las dependencias
+### 5.1 En el servidor: descargar el código y compilarlo
 ```bash
-$ mkdir -p ~/restauracion
-$ tar xzf ~/bot.tgz -C ~/restauracion && rm ~/bot.tgz
+$ sudo apt install -y git      # normalmente ya viene instalado
+$ git clone https://github.com/eduardoGranados/restoration-contracts-automation.git ~/restauracion
 $ cd ~/restauracion
-$ npm ci --omit=dev      # solo las dependencias de ejecución, con las versiones exactas del Mac
-$ ls data/private/plantillas/
+$ npm ci                       # dependencias con las versiones exactas de package-lock.json
+$ npm run build                # compila a dist/ (tarda algo más que en el Mac; usa el swap de la sección 4.2)
+```
+- No hace falta cuenta de GitHub ni clave: el repositorio es público y solo se lee.
+- `npm run check` (pruebas y lint) se ejecuta **en el Mac antes de subir** cambios al repositorio. En el servidor no es necesario, aunque también funciona.
+
+### 5.2 Desde el Mac: copiar las plantillas en blanco
+Las plantillas no están en el repositorio (son datos del cliente). Desde la carpeta del proyecto en el Mac:
+```bash
+$ mkdir -p ~/restauracion/data/private/plantillas      # en el servidor
+```
+```bash
+mac$ gcloud compute scp data/private/plantillas/*.pdf bot-restauracion:~/restauracion/data/private/plantillas/
+```
+```bash
+$ ls ~/restauracion/data/private/plantillas/
 # HOJADETRABAJO(plantilla).pdf  TEMPERATURAS(plantilla).pdf
 ```
+Solo las plantillas: **nunca** copies `data/private/cases/` ni otras carpetas.
 
 ### 5.3 La configuración (`.env`)
 El `.env` lleva la clave de Anthropic y el token del bot. Se copia **aparte** y queda legible solo por tu usuario:
@@ -159,7 +166,7 @@ $ node dist/bot/main.js 2>&1 | tee -a bot.log
 - Sal de tmux **sin parar el bot**: pulsa **Ctrl+B**, suelta, y pulsa **D**.
 - Ya puedes cerrar la conexión con `exit`: el bot sigue funcionando.
 
-En el servidor no hace falta `caffeinate`: la máquina nunca se duerme. Usa `node dist/bot/main.js`, no `npm start`: `npm start` intenta compilar y en el servidor no están las herramientas de compilación.
+En el servidor no hace falta `caffeinate`: la máquina nunca se duerme. Se usa `node dist/bot/main.js` en vez de `npm start` porque ya se compiló en la sección 5.1 (`npm start` compila otra vez antes de arrancar; también funciona, pero tarda más).
 
 ### Ver el registro o parar el bot
 ```bash
@@ -186,17 +193,19 @@ $ tmux attach -t bot        # vuelves a la terminal del bot y ves su registro en
 
 ## 7. Actualizar a una versión nueva
 
-1. En el **Mac**, repite la sección 5.1 (comprobar, compilar, empaquetar y copiar).
-2. En el **servidor**, para el bot (sección 6) y sustituye el programa:
+1. En el **Mac**: los cambios tienen que estar comprobados (`npm run check` en verde), con commit y subidos a GitHub (`git push`).
+2. En el **servidor**, para el bot (sección 6) y actualiza:
 ```bash
 $ cd ~/restauracion
-$ rm -rf dist
-$ tar xzf ~/bot.tgz -C ~/restauracion && rm ~/bot.tgz
-$ npm ci --omit=dev      # necesario si cambiaron las dependencias; si no, no pasa nada por repetirlo
+$ git pull                     # descarga los cambios
+$ npm ci                       # necesario si cambiaron las dependencias; si no, no pasa nada por repetirlo
+$ npm run build
 ```
 3. Arráncalo otra vez (sección 6) y comprueba que aparece `arranque`.
 
-El `.env` del servidor no se toca: el paquete no lo incluye. Si cambias algo del `.env` (por ejemplo, un usuario autorizado nuevo), edítalo con `nano ~/restauracion/.env` y reinicia el bot.
+`git pull` no toca el `.env` ni las plantillas: no están en el repositorio. Si cambias algo del `.env` (por ejemplo, un usuario autorizado nuevo), edítalo con `nano ~/restauracion/.env` y reinicia el bot. Si cambian las plantillas en blanco, repite la sección 5.2.
+
+Si `git pull` se queja de cambios locales, es que se editó algún archivo del código en el servidor. Descártalos con `git checkout -- .` (no afecta al `.env` ni a las plantillas) y repite.
 
 ## 8. Volver al Mac o desmontarlo
 
@@ -221,7 +230,9 @@ El `.env` del servidor no se toca: el paquete no lo incluye. Si cambias algo del
 | «Ya hay otro proceso del bot funcionando» | El bot sigue en marcha en el Mac o en otra terminal del servidor | Para el otro (`pgrep -fl dist/bot/main.js`) |
 | El bot se para solo con casos grandes | Sin memoria | Comprueba el *swap* (`free -h`, sección 4.2) |
 | `npm ci` falla con `sharp` o `canvas` | Versión de Node o arquitectura distinta | `node -v` debe ser v24 y la máquina x86/64 (no Arm) |
-| «Falta la plantilla …» | No llegaron las plantillas | `ls ~/restauracion/data/private/plantillas/`; repite la sección 5 |
+| «Falta la plantilla …» | No llegaron las plantillas | `ls ~/restauracion/data/private/plantillas/`; repite la sección 5.2 |
+| `git pull` falla por «local changes» | Se editó código en el servidor | `git checkout -- .` y repite (sección 7) |
+| `npm run build` se queda sin memoria | Sin *swap* | Comprueba el *swap* (`free -h`, sección 4.2) |
 | «Configuración inválida en .env» | `.env` incompleto o mal copiado | Revisa `~/restauracion/.env` (sección 5.3) |
 | «Falta EMPRESA_CONTRATO_MOLD en .env» | El `.env` es anterior a esa variable | Añádela con el nombre impreso en el contrato de MOLD (ver `.env.example`) |
 | El año del contrato o de la fecha sale mal | Zona horaria | Sección 4.3 |
@@ -235,6 +246,7 @@ El resto de errores del bot están en «Problemas frecuentes» del [README](../R
 - [ ] Alerta de presupuesto de 1 USD creada.
 - [ ] Sin *Ops Agent* ni copias de seguridad automáticas.
 - [ ] *Swap* de 2 GB activo y zona horaria `America/New_York`.
+- [ ] Código descargado con `git clone` y compilado (`dist/` existe).
 - [ ] En el servidor no hay casos reales (`data/private/` solo tiene `plantillas/`).
 - [ ] `.env` con permisos `600`.
 - [ ] La clave de Anthropic es de un workspace propio con **límite de gasto mensual**.

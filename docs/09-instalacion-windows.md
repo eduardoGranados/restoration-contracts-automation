@@ -16,42 +16,45 @@ Primero haz las secciones 1 a 5 y después elige A (sección 6) o B (sección 7)
 | Equipo | Windows 10 u 11 de 64 bits, 4 GB de RAM o más, 2 GB libres en disco |
 | Cuenta | Una cuenta de Windows con permisos de administrador (para instalar y crear la tarea) |
 | Red | Solo salida a internet (Telegram y la API de Anthropic). **No hace falta abrir puertos**: el bot usa *long polling* |
-| Desde el Mac | El código, las plantillas en blanco y el `.env` |
+| Código | Se descarga del repositorio público de GitHub |
+| Desde el Mac | Las plantillas en blanco y el `.env` (no están en el repositorio) |
 
 > ⚠️ **Solo puede funcionar un bot a la vez con el mismo token.** Antes de arrancarlo en Windows, para el del Mac (Ctrl+C). Si no, uno de los dos falla con «Ya hay otro proceso del bot funcionando».
 
 Las órdenes con `PS>` se escriben en **PowerShell** del PC Windows. Las que tienen `mac$`, en la terminal del **Mac**.
 
-## 1. Instalar Node.js
+## 1. Instalar Node.js y Git
 Abre PowerShell y ejecuta:
 ```powershell
 PS> winget install OpenJS.NodeJS.LTS
+PS> winget install Git.Git
 ```
-- Si no tienes `winget`, descarga el instalador «LTS» de <https://nodejs.org> y acepta las opciones por defecto.
-- **Cierra PowerShell y ábrelo de nuevo**, y comprueba la versión:
+- Si no tienes `winget`, descarga los instaladores de <https://nodejs.org> (versión «LTS») y <https://git-scm.com/download/win>, y acepta las opciones por defecto.
+- **Cierra PowerShell y ábrelo de nuevo**, y comprueba las versiones:
 ```powershell
 PS> node -v     # v24.x (sirve cualquier versión 22 o superior)
+PS> git --version
 ```
 
 ## 2. Llevar el proyecto al PC
 
-### 2.1 Preparar los archivos en el Mac
-El código se empaqueta desde git, así que **solo incluye lo que está en el repositorio**: nunca casos reales, `.env` ni plantillas.
-```bash
-mac$ cd ~/Documents/Development/restoration-contracts-automation
-mac$ git archive --format=zip -o ~/Desktop/restauracion.zip HEAD
+### 2.1 Descargar el código desde GitHub
+El código está en el repositorio público <https://github.com/eduardoGranados/restoration-contracts-automation>. No hace falta cuenta de GitHub: solo se lee.
+```powershell
+PS> git clone https://github.com/eduardoGranados/restoration-contracts-automation.git C:\restauracion
 ```
-Además necesitas, **por separado**:
+Queda `C:\restauracion\package.json`. El repositorio **no** contiene casos reales, `.env` ni plantillas.
+
+Sin Git también se puede: en la página del repositorio, **Code → Download ZIP**, y descomprímelo de modo que quede `C:\restauracion\package.json`. Pero así cada actualización es manual (sección 8); con Git basta `git pull`.
+
+### 2.2 Copiar las plantillas y el `.env` desde el Mac
+Necesitas, **por separado**:
 - las plantillas en blanco: `data/private/plantillas/HOJADETRABAJO(plantilla).pdf` y `data/private/plantillas/TEMPERATURAS(plantilla).pdf`;
 - el archivo `.env`, que lleva la clave de Anthropic y el token del bot.
 
-Pásalos al PC con un USB o un medio de confianza. **No** los envíes por correo ni por chats, ni los subas a carpetas compartidas.
-
-### 2.2 Colocarlos en el PC
-1. Crea la carpeta `C:\restauracion`.
-2. Descomprime `restauracion.zip` dentro, de modo que quede `C:\restauracion\package.json`.
-3. Crea `C:\restauracion\data\private\plantillas\` y copia ahí las dos plantillas.
-4. Copia el `.env` a `C:\restauracion\.env`.
+Pásalos al PC con un USB o un medio de confianza. **No** los envíes por correo ni por chats, ni los subas a carpetas compartidas. Después:
+1. Crea `C:\restauracion\data\private\plantillas\` y copia ahí las dos plantillas.
+2. Copia el `.env` a `C:\restauracion\.env`.
 
 > ⚠️ **No uses el Escritorio ni Documentos** si están sincronizados con OneDrive: subirían el `.env` y las plantillas a la nube. `C:\restauracion` no se sincroniza.
 
@@ -159,19 +162,22 @@ La segunda orden solo cierra el bot, no otros programas de Node. Pararlo así no
 2. Reinicia el bot.
 
 ## 8. Actualizar a una versión nueva
-1. En el Mac, genera de nuevo `restauracion.zip` (sección 2.1).
+1. En el Mac: los cambios tienen que estar comprobados (`npm run check` en verde), con commit y subidos a GitHub (`git push`).
 2. Para el bot: Ctrl+C en la opción A, o las órdenes de «Parar» en la B.
-3. Descomprime el zip sobre `C:\restauracion` y acepta **reemplazar**. El zip no trae `.env`, plantillas ni `bot.log`, así que se conservan.
-4. Ejecuta:
+3. Ejecuta:
 ```powershell
 PS> cd C:\restauracion
+PS> git pull
 PS> npm ci
 PS> npm run check
 PS> npm run build
 ```
-5. Arranca el bot (A o B) y comprueba la línea `"evento":"arranque"`.
+4. Arranca el bot (A o B) y comprueba la línea `"evento":"arranque"`.
 
-Si `npm run check` falla, **no** arranques la versión nueva y avisa.
+- `git pull` no toca el `.env`, las plantillas ni `bot.log`: no están en el repositorio.
+- Si `npm run check` falla, **no** arranques la versión nueva y avisa.
+- Si `git pull` se queja de cambios locales, es que se editó código en el PC. Descártalos con `git checkout -- .` (no afecta al `.env` ni a las plantillas) y repite.
+- Si lo descargaste con **Download ZIP**: descarga el zip nuevo, descomprímelo sobre `C:\restauracion` aceptando **reemplazar** (no trae `.env`, plantillas ni `bot.log`, así que se conservan) y sigue desde `npm ci`.
 
 ## 9. Desinstalar
 ```powershell
@@ -195,8 +201,8 @@ Además de los de la tabla del [README](../README.md#6-problemas-frecuentes):
 
 ## 11. Lista de comprobación
 
-- [ ] Node.js 22 o superior (`node -v`).
-- [ ] Proyecto en `C:\restauracion`, fuera de OneDrive.
+- [ ] Node.js 22 o superior (`node -v`) y Git (`git --version`).
+- [ ] Proyecto descargado con `git clone` en `C:\restauracion`, fuera de OneDrive.
 - [ ] `.env` solo legible por tu usuario (`icacls C:\restauracion\.env`).
 - [ ] En el PC no hay casos reales: `data\private\` solo tiene `plantillas\` y `bot.log`.
 - [ ] La clave de Anthropic es de un workspace propio con **límite de gasto mensual**.
