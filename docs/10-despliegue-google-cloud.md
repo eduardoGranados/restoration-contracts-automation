@@ -31,7 +31,7 @@ Solo es gratis si la máquina se crea **exactamente** así:
 |---|---|---|
 | Máquina | 1 **e2-micro** en `us-west1`, `us-central1` o `us-east1` | e2-micro en `us-east1` (la más cercana a Florida) |
 | Disco | 30 GB de disco **estándar** (*Standard persistent disk*) | 30 GB estándar. ⚠️ El que propone la consola por defecto (*Balanced*) **no** es gratis |
-| IP externa | Gratis mientras la máquina la usa | Efímera (la que se asigna sola) |
+| IP externa | Sin confirmar: comprueba en el informe de facturación (sección 9) que no aparece un cargo por la IP | Efímera (la que se asigna sola). Hace falta para que el bot salga a internet |
 | Tráfico de salida | 1 GB desde Norteamérica | Fotos a Claude y PDF a Telegram. Fotos grandes reducidas antes de enviarlas ([04](04-agentes-y-herramientas.md#implementación-fase-4-2026-12-02)) |
 
 Al crear la máquina, la consola muestra un precio mensual estimado de varios dólares. Es normal: esa estimación no descuenta el nivel gratuito.
@@ -48,19 +48,22 @@ Al crear la máquina, la consola muestra un precio mensual estimado de varios d�
 
 ## 2. Crear la máquina virtual
 
-Menú ☰ → **Compute Engine** → **Instancias de VM** → **Crear instancia**:
+Menú ☰ → **Compute Engine** → **Instancias de VM** → **Crear instancia**.
 
-| Campo | Valor |
+La página tiene un **menú lateral con apartados** (consola de diciembre de 2026). Recórrelos en orden:
+
+| Apartado | Qué poner |
 |---|---|
-| Nombre | `bot-restauracion` |
-| Región / zona | `us-east1` / `us-east1-b` |
-| Configuración de la máquina | Serie **E2**, tipo **e2-micro** |
-| Disco de arranque → Cambiar | **Ubuntu**, **Ubuntu 24.04 LTS** (x86/64), tipo **Disco persistente estándar**, **30 GB** |
-| Cortafuegos | **No** marques «Permitir tráfico HTTP/HTTPS» |
-| Observabilidad (*Ops Agent*), si aparece | **Desmárcalo**: gasta memoria y el bot ya tiene su propio registro |
-| Copias de seguridad / *snapshots* automáticos, si aparecen | **Desactívalas**: el servidor no guarda datos de casos (ADR-0004) y las copias no son gratis |
+| **Configuración de la máquina** (*Machine configuration*) | Nombre `bot-restauracion`. Región `us-east1`, zona `us-east1-b`. Serie **E2**, tipo **e2-micro**. Modelo de aprovisionamiento, si aparece: **Estándar** (no *Spot*) |
+| **SO y almacenamiento** (*OS and storage*) | **Cambiar** → sistema **Ubuntu**, versión **Ubuntu 24.04 LTS** (x86/64), tipo de disco **Disco persistente estándar** (*Standard persistent disk*), **30 GB**. ⚠️ El disco por defecto (*Balanced*, 10 GB) **no** es gratis |
+| **Protección de datos** (*Data protection*) | **Sin copias de seguridad** (*No backups*): el servidor no guarda datos de casos (ADR-0004) y las copias no son gratis |
+| **Redes** (*Networking*) | **No** marques «Permitir tráfico HTTP/HTTPS». Deja la IP externa por defecto (efímera): el bot la necesita para salir a internet |
+| **Observabilidad** (*Observability*) | **Desmarca** «Instalar Ops Agent»: gasta memoria y el bot ya tiene su propio registro |
+| Seguridad / Avanzado | Sin cambios |
 
-Pulsa **Crear**. Cuando la máquina aparezca con un ✔ verde, ya está funcionando.
+Antes de pulsar **Crear**, revisa el resumen del lateral: debe decir **e2-micro** y **disco persistente estándar de 30 GB**. La estimación mensual (unos 7 USD) no descuenta el nivel gratuito; es normal.
+
+Cuando la máquina aparezca con un ✔ verde, ya está funcionando.
 
 ## 3. Conectarse por SSH desde el Mac
 
@@ -221,6 +224,7 @@ Si `git pull` se queja de cambios locales, es que se editó algún archivo del c
   - Un caso con fotos enviadas como foto gasta ~10–15 MB; caben ~70–100 casos en el 1 GB gratuito.
   - Las fotos enviadas **como archivo** se reducen antes de enviarlas a Claude, pero aun así gastan más: pide a los usuarios que las envíen como foto.
   - Por encima de 1 GB se pagan unos 0,10–0,12 USD por GB.
+- Los primeros días, comprueba también que no aparece un cargo por la **IP externa** (*External IP*). Si aparece, son unos 3–4 USD/mes.
 - Si llega una alerta de presupuesto, revisa el informe. Si el gasto no es tráfico, puede que la máquina o el disco no sean los gratuitos (sección «Límites»).
 
 ## 10. Problemas frecuentes

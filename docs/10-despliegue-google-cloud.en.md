@@ -34,7 +34,7 @@ It is only free if the machine is created **exactly** like this:
 |---|---|---|
 | Machine | 1 **e2-micro** in `us-west1`, `us-central1` or `us-east1` | e2-micro in `us-east1` (closest to Florida) |
 | Disk | 30 GB of **standard** disk (*Standard persistent disk*) | 30 GB standard. ⚠️ The console's default (*Balanced*) is **not** free |
-| External IP | Free while the machine is using it | Ephemeral (assigned automatically) |
+| External IP | Not confirmed: check the billing report (section 9) for a charge for the IP | Ephemeral (assigned automatically). The bot needs it to reach the internet |
 | Outbound traffic | 1 GB from North America | Photos to Claude and PDFs to Telegram. Large photos are shrunk before sending ([04](04-agentes-y-herramientas.md#implementación-fase-4-2026-12-02)) |
 
 When you create the machine, the console shows an estimated monthly price of several dollars. That is expected: the estimate does not subtract the free tier.
@@ -51,19 +51,22 @@ When you create the machine, the console shows an estimated monthly price of sev
 
 ## 2. Create the virtual machine
 
-☰ menu → **Compute Engine** → **VM instances** → **Create instance**:
+☰ menu → **Compute Engine** → **VM instances** → **Create instance**.
 
-| Field | Value |
+The page has a **side menu with sections** (console as of December 2026). Go through them in order:
+
+| Section | What to set |
 |---|---|
-| Name | `bot-restauracion` |
-| Region / zone | `us-east1` / `us-east1-b` |
-| Machine configuration | Series **E2**, type **e2-micro** |
-| Boot disk → Change | **Ubuntu**, **Ubuntu 24.04 LTS** (x86/64), type **Standard persistent disk**, **30 GB** |
-| Firewall | Do **not** tick «Allow HTTP/HTTPS traffic» |
-| Observability (*Ops Agent*), if shown | **Untick it**: it uses memory and the bot already has its own log |
-| Automatic backups / *snapshots*, if shown | **Turn them off**: the server stores no case data (ADR-0004) and backups are not free |
+| **Machine configuration** | Name `bot-restauracion`. Region `us-east1`, zone `us-east1-b`. Series **E2**, type **e2-micro**. Provisioning model, if shown: **Standard** (not *Spot*) |
+| **OS and storage** | **Change** → operating system **Ubuntu**, version **Ubuntu 24.04 LTS** (x86/64), disk type **Standard persistent disk**, **30 GB**. ⚠️ The default disk (*Balanced*, 10 GB) is **not** free |
+| **Data protection** | **No backups**: the server stores no case data (ADR-0004) and backups are not free |
+| **Networking** | Do **not** tick «Allow HTTP/HTTPS traffic». Keep the default (ephemeral) external IP: the bot needs it to reach the internet |
+| **Observability** | **Untick** «Install Ops Agent»: it uses memory and the bot already has its own log |
+| Security / Advanced | No changes |
 
-Click **Create**. When the machine shows a green ✔, it is running.
+Before clicking **Create**, check the summary on the side: it must say **e2-micro** and **30 GB standard persistent disk**. The monthly estimate (about USD 7) does not subtract the free tier; that is expected.
+
+When the machine shows a green ✔, it is running.
 
 ## 3. Connect over SSH from the Mac
 
@@ -224,6 +227,7 @@ If `git pull` complains about local changes, some code file was edited on the se
   - A case with photos sent as photos uses ~10–15 MB; ~70–100 cases fit in the free 1 GB.
   - Photos sent **as files** are shrunk before being sent to Claude, but they still use more: ask users to send them as photos.
   - Above 1 GB it costs about USD 0.10–0.12 per GB.
+- During the first days, also check that there is no charge for the **External IP**. If there is, it is about USD 3–4/month.
 - If a budget alert arrives, check the report. If the cost is not traffic, the machine or disk may not be the free ones (section «Free tier limits»).
 
 ## 10. Troubleshooting
