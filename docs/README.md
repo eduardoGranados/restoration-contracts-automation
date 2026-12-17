@@ -11,5 +11,5 @@
 | 07 | [Plan de desarrollo](07-plan-de-desarrollo.md) | Fases, hitos, entregables | Revisado |
 | 08 | [Instalación en Ubuntu](08-instalacion-ubuntu.md) | Cómo instalar el bot como servicio en un servidor Ubuntu | Borrador |
 | 09 | [Instalación en Windows](09-instalacion-windows.md) | Cómo instalar el bot en un PC con Windows (manual o con tarea programada) | Borrador |
-| 10 | [Despliegue en Google Cloud](10-despliegue-google-cloud.md) | Cómo llevar el bot a una e2-micro gratuita y arrancarlo/pararlo a mano por SSH (tmux) | Borrador |
+| 10 | [Despliegue en Google Cloud](10-despliegue-google-cloud.md) ([English](10-despliegue-google-cloud.en.md)) | Cómo llevar el bot a una e2-micro gratuita y arrancarlo/pararlo a mano por SSH (tmux) | Borrador |
 | — | [ADRs](adr/) | Registro de decisiones de arquitectura | — |
