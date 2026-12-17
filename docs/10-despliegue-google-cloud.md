@@ -78,6 +78,18 @@ mac$ gcloud compute ssh bot-restauracion      # la primera vez crea tu clave SSH
 
 Para salir del servidor: `exit`. También se puede entrar desde el navegador con el botón **SSH** de la lista de instancias, útil si no tienes el Mac a mano.
 
+### 3.1 Entrar desde el móvil (app de Google Cloud o navegador)
+La app de Google Cloud para Android y el botón **SSH** del navegador entran con **otro usuario de Linux**, creado a partir de tu cuenta de Google. El bot está en la carpeta del usuario del Mac, y Ubuntu no deja entrar en la carpeta de otro usuario. Hay que pasarse a ese usuario con `sudo`:
+
+```bash
+$ sudo ls -d /home/*/restauracion     # solo la primera vez: muestra /home/NOMBRE/restauracion
+$ sudo -iu NOMBRE                     # NOMBRE = el usuario del Mac
+$ cd ~/restauracion
+$ tmux attach -t bot                  # la misma sesión del bot que abriste desde el Mac
+```
+- Para salir sin parar el bot: **Ctrl+B** y después **D**. Luego `exit` para volver a tu usuario, y otra vez `exit` para cerrar la sesión.
+- Arranca y para el bot **siempre como `NOMBRE`** (sección 6). Si lo arrancas con el usuario de la app, quedaría en otra carpeta y en otra sesión de tmux.
+
 ## 4. Preparar el servidor (una sola vez)
 
 ### 4.1 Actualizar el sistema
